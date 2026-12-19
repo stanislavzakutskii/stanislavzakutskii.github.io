@@ -1,0 +1,93 @@
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --site-background: #141414;
+    --site-panel: #202020;
+    --site-text: #f2f2f2;
+    --site-secondary: #b6b6b6;
+    --site-inactive: #969696;
+    --site-line: #383838;
+    --site-hover: #242424;
+    --site-link: #8bc6ff;
+  }
+
+  html, body {
+    background-color: var(--site-background);
+    color: var(--site-text);
+  }
+
+  /* Framer's monochrome and surface tokens are also used by the loader and cursor. */
+  html body {
+    --token-d08703ba-5d97-498c-a8f2-a5c4fb9284ad: var(--site-text) !important;
+    --token-03bc2562-6b3a-4822-979b-860c21625501: var(--site-background) !important;
+    --token-92edf6f0-dc62-4170-afb7-1d340e066e07: #4a4e4e !important;
+    --token-758520d2-b27c-4f65-aa4e-3c0a66be1cf5: var(--site-line) !important;
+    --token-372ac994-e627-4598-b274-78cc2d8468f1: var(--site-secondary) !important;
+    --token-6b366226-2303-42e3-87ad-3bf9bd5129ab: var(--site-inactive) !important;
+  }
+
+  /* The export hard-codes black in these text presets and the intro paragraphs. */
+  :is(
+    .framer-styles-preset-1tt423t,
+    .framer-styles-preset-1ws869u,
+    .framer-styles-preset-wfa48n,
+    .framer-styles-preset-ugkkow,
+    .framer-styles-preset-1p24k10,
+    .framer-styles-preset-5adcdb
+  ).framer-text:not([style*="--framer-text-color"]),
+  :is(
+    .framer-styles-preset-1tt423t,
+    .framer-styles-preset-1ws869u,
+    .framer-styles-preset-wfa48n,
+    .framer-styles-preset-ugkkow,
+    .framer-styles-preset-1p24k10,
+    .framer-styles-preset-5adcdb
+  ).rich-text-wrapper :is(h1,h2,h3,h4,h5,h6):not([style*="--framer-text-color"]) {
+    --framer-text-color: var(--site-text) !important;
+  }
+
+  .framer-iuIuN .framer-182ct6y .framer-pmub8l p.framer-text,
+  .framer-vy0xw0 .contact-trigger {
+    color: var(--site-text);
+  }
+  /* The loader name uses Framer's default black rather than a text preset. */
+  .framer-B2rwk .framer-4rmos0 :is(.framer-text, .framer-text span) {
+    --framer-text-color: var(--site-text);
+    color: var(--site-text);
+  }
+  .framer-uRMgW .framer-l7dkms .framer-text,
+  .framer-uRMgW .framer-l7dkms .framer-text span,
+  .framer-iuIuN .framer-1iglivq h1,
+  .framer-iuIuN .framer-i1ao72 h2 {
+    color: var(--site-text);
+  }
+  a.framer-text:not(.framer-k0tynx, .profile-links a)[style*="--framer-link-text-color"] {
+    --framer-link-text-color: var(--site-link) !important;
+  }
+
+  .framer-yO6Pm .framer-1eb8r4o p.framer-text {
+    --framer-text-color: var(--site-secondary) !important;
+  }
+  .framer-FyHAg .framer-1fi705k {
+    background-color: var(--site-panel) !important;
+  }
+
+  .project-row { border-bottom-color: var(--site-line); }
+  .project-row span { color: var(--site-secondary); }
+  .project-row:target span { color: var(--site-text); }
+  a.project-row:is(:hover, :focus-visible) { background: var(--site-hover); }
+
+  /* Contact panels are exported independently for each page layout. */
+  body :is(.framer-jzqjoc, .framer-15l6yfy, .framer-1pxjsam, .framer-1kemtdb, .framer-qr0ekc) {
+    background-color: var(--site-panel) !important;
+  }
+  .project-hover-badge .framer-1n5qb4i {
+    background-color: var(--site-panel) !important;
+  }
+  .project-hover-badge .framer-h7juir {
+    background-color: var(--site-text);
+  }
+  :focus-visible {
+    outline-color: var(--site-link);
+  }
+}

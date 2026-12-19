@@ -1,0 +1,80 @@
+/* TagniFi: the final results section uses the same gutters as the phases above. */
+.tagnifi-metrics {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  color: var(--site-text, #111);
+  font-family: Inter, sans-serif;
+}
+.framer-FyHAg .tagnifi-metrics-inner { gap: 32px; }
+.tagnifi-metrics-heading { display: grid; gap: 12px; }
+.tagnifi-metrics-index {
+  margin: 0;
+  color: var(--site-secondary, #626262);
+  font-size: 12px;
+  line-height: 16px;
+  font-variant-numeric: tabular-nums;
+}
+.tagnifi-metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  width: 100%;
+  margin: 0;
+}
+.tagnifi-metric {
+  display: grid;
+  grid-template-areas: "value" "label";
+  align-content: start;
+  gap: 12px;
+  min-width: 0;
+  padding: 24px 0 16px;
+  border-top: 1px solid var(--site-line, #dedede);
+}
+.tagnifi-metric-value {
+  grid-area: value;
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+.tagnifi-metric-number {
+  font-size: clamp(48px, 6vw, 88px);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -.055em;
+}
+.tagnifi-metric-unit, .tagnifi-metric-label {
+  color: var(--site-secondary, #626262);
+  font-size: 16px;
+  line-height: 24px;
+}
+.tagnifi-metric-label { grid-area: label; }
+.tagnifi-metric-reader {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+@media (max-width: 640px) {
+  .framer-FyHAg .tagnifi-metrics-inner { gap: 24px; }
+  .tagnifi-metrics-grid { grid-template-columns: 1fr; gap: 16px; }
+  .tagnifi-metric { padding: 16px 0 8px; }
+}
+
+.tagnifi-metric-range {
+  font-size: clamp(36px, 5vw, 72px);
+  white-space: nowrap;
+}
+.tagnifi-metric-note {
+  display: block;
+  margin-top: 4px;
+  font-size: 12px;
+  line-height: 16px;
+}
+@media (max-width: 640px) {
+  .tagnifi-metric-range { font-size: 48px; }
+}
