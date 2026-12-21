@@ -1,3 +1,5 @@
+@import url("/assets/tagnifi-metrics.css");
+
 @font-face {
   font-family: "Suisse Intl";
   src: url("/assets/suisse-intl-regular.woff2") format("woff2");
@@ -162,23 +164,30 @@ a.project-row { position: relative; }
   color: #000;
 }
 
-/* Let the TagniFi heading use the full content grid without widening its summary. */
-.framer-FyHAg .framer-scrvvw.tagnifi-hero-copy {
-  grid-column: 1 / -1;
+/* Case-study copy fills its layout column without a separate reading-width cap. */
+#main .framer-FyHAg .framer-scrvvw {
   max-width: none;
   min-width: 0;
 }
-.framer-FyHAg .tagnifi-hero-copy .framer-rvf0iz {
+#main .framer-FyHAg :is(
+  .framer-14f4qy3, .framer-78m204, .framer-6psl7a, .framer-14jq7ll,
+  .framer-1k0puj7, .framer-18s7sh7, .framer-1nukby0
+) {
+  width: 100%;
+  max-width: none;
+}
+#main .framer-FyHAg .framer-scrvvw .framer-rvf0iz {
   width: 100%;
   align-items: flex-start;
 }
-.framer-FyHAg .tagnifi-hero-copy .framer-14f4qy3 {
-  max-width: 560px;
-}
-@media (max-width: 809.98px) {
-  .framer-FyHAg .tagnifi-hero-copy .framer-14f4qy3 {
-    max-width: 315px;
-  }
+/* Full-width text rows should not reserve an empty grid column. */
+#main .framer-FyHAg :is(
+  .framer-s9b5qt > .framer-scrvvw,
+  .framer-j9l9du > .framer-8m1hkr,
+  .framer-12ajz2t > .framer-1i4jeli,
+  .framer-134gm7a > .framer-15jpq8c
+):only-child {
+  grid-column: 1 / -1;
 }
 
 /* TagniFi case phases share an even two-column grid on wider screens. */
@@ -199,11 +208,6 @@ a.project-row { position: relative; }
   }
 }
 
-.framer-FyHAg :is([data-framer-name="Problem"], [data-framer-name="Hypothesis"], [data-framer-name="Customizable dashboard widgets"], [data-framer-name="AI chat"], [data-framer-name="AI-powered Spread"]) .framer-14jq7ll,
-.framer-FyHAg :is([data-framer-name="Result"], [data-framer-name="Result continuation"], [data-framer-name="Marketing website"]) .framer-18s7sh7 {
-  max-width: 512px;
-}
-
 @media (min-width: 810px) {
   .framer-FyHAg :is([data-framer-name="Hypothesis"], [data-framer-name="Customizable dashboard widgets"], [data-framer-name="AI chat"]) .framer-1chz2ld {
     grid-area: 1 / 2;
@@ -214,3 +218,46 @@ a.project-row { position: relative; }
 }
 
 
+
+/* Returning via the logo skips both the overlay and its delayed home entrance. */
+html[data-portfolio-skip-intro] .framer-YyL8G .framer-hosmox-container {
+  display: none !important;
+}
+html[data-portfolio-skip-intro] .framer-YyL8G :is(
+  [data-framer-appear-id="19yf5oh"],
+  [data-framer-appear-id="1stgbc4"],
+  [data-framer-appear-id="njhqy4"],
+  [data-framer-appear-id="18rovzn"],
+  [data-framer-appear-id="1vdnh61"],
+  [data-framer-appear-id="1ll91hu"]
+) {
+  opacity: 1 !important;
+  transform: none !important;
+}
+
+/* Anchor the header and corner marks to the page, not to the viewport. */
+#main :is(
+  .framer-19yf5oh-container, .framer-saim5k-container, .framer-hsqj8d-container,
+  .framer-1fsn1p5-container, .framer-1zsgkr-container
+) {
+  position: absolute;
+}
+#main :is(.framer-YyL8G, .framer-iuIuN, .framer-shEEd, .framer-FyHAg, .framer-99yWw) > [data-framer-name="Corners"] {
+  position: absolute;
+  inset: 0;
+  height: auto;
+  box-sizing: border-box;
+}
+#main [data-framer-name="Corners"],
+#main [data-framer-name="Corners"] * {
+  pointer-events: none;
+}
+
+/* Tighter crop for the loading portrait, without resizing its square frame. */
+[data-framer-background-image-wrapper]:has(> img[src$="/stanislav-loading.jpg"]) {
+  overflow: hidden;
+}
+img[src$="/stanislav-loading.jpg"] {
+  scale: 1.16;
+  transform-origin: 50% 32%;
+}
