@@ -1,0 +1,83 @@
+@font-face {
+  font-family: Portfolio Legal;
+  src: url("/assets/suisse-intl-regular.woff2") format("woff2");
+  font-display: swap;
+}
+:root {
+  --legal-fg: #171717;
+  --legal-bg: #fff;
+  --legal-muted: #595959;
+  --legal-line: #d8d8d8;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --legal-fg: #f2f2f2; --legal-bg: #141414; --legal-muted: #b6b6b6; --legal-line: #383838; }
+}
+.portfolio-legal-foot, .portfolio-legal-page {
+  font: 400 16px/1.5 "Portfolio Legal", Arial, sans-serif;
+  color: var(--legal-fg); background: var(--legal-bg); box-sizing: border-box;
+}
+.portfolio-legal-foot {
+  position: relative; z-index: 1;
+  padding: 16px 32px; border-top: 1px solid var(--legal-line);
+}
+.portfolio-legal-foot nav { display: flex; flex-wrap: wrap; gap: 8px 24px; align-items: center; }
+.portfolio-legal-foot a, .portfolio-legal-page a { color: inherit; text-decoration: underline; text-underline-offset: .15em; }
+.portfolio-legal-foot a, .portfolio-legal-foot button { font: inherit; font-size: 14px; }
+.portfolio-legal-foot button {
+  color: inherit; background: transparent; padding: 4px 0; border: 0;
+  text-decoration: underline; text-underline-offset: .15em; cursor: pointer;
+}
+.portfolio-storage-notice {
+  position: fixed; z-index: 10000;
+  right: max(16px, env(safe-area-inset-right)); bottom: max(16px, env(safe-area-inset-bottom));
+  width: min(384px, calc(100% - max(16px, env(safe-area-inset-left)) - max(16px, env(safe-area-inset-right))));
+  box-sizing: border-box; padding: 16px; margin: 0;
+  max-height: 75dvh; overflow: auto; border: 1px solid var(--legal-line);
+  background: var(--legal-bg); color: var(--legal-fg);
+  font: 400 14px/1.5 "Portfolio Legal", Arial, sans-serif;
+}
+.portfolio-storage-notice:not([hidden]) { display: flex; flex-wrap: wrap; gap: 12px 8px; }
+.portfolio-storage-notice[hidden] { display: none !important; }
+.portfolio-storage-notice p { margin: 0; width: 100%; }
+.portfolio-storage-notice a { color: inherit; text-decoration: underline; }
+.portfolio-storage-notice button { color: inherit; background: transparent; font: inherit; cursor: pointer; padding: 8px 12px; border: 1px solid currentColor; }
+.portfolio-storage-notice :focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+.portfolio-legal-foot [hidden] { display: none !important; }
+.portfolio-legal-foot :focus-visible, .portfolio-legal-page a:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+body.portfolio-legal-page { margin: 0; min-height: 100svh; display: flex; flex-direction: column; }
+.portfolio-legal-page > header { padding: 24px 32px; border-bottom: 1px solid var(--legal-line); }
+.portfolio-legal-page main { box-sizing: border-box; max-width: 760px; width: 100%; margin: 0 auto; padding: 48px 32px 64px; flex: 1; }
+.portfolio-legal-page main h1 { font-size: clamp(36px,6vw,64px); letter-spacing: -.05em; line-height: 1.05; font-weight: 400; margin: 16px 0; }
+.portfolio-legal-page main h2 { font-size: 24px; letter-spacing: -.03em; font-weight: 400; margin: 32px 0 8px; }
+.portfolio-legal-page main p { margin: 0 0 12px; overflow-wrap: anywhere; }
+.portfolio-legal-page .legal-date { color: var(--legal-muted); font-size: 14px; }
+@media (max-width: 809.98px) {
+  .portfolio-legal-foot { padding: 16px; }
+  .portfolio-legal-page > header { padding: 16px; }
+  .portfolio-legal-page main { padding: 32px 16px 48px; }
+}
+
+.portfolio-storage-notice:not([hidden]) { animation: portfolio-cookie-in 200ms ease-out both; }
+@keyframes portfolio-cookie-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.portfolio-storage-notice button { flex: 1 1 112px; min-height: 44px; }
+.portfolio-storage-notice [data-storage-accept] { color: var(--legal-bg); background: var(--legal-fg); border-color: transparent; }
+.portfolio-storage-notice [data-storage-reject] { color: var(--legal-fg); background: transparent; border-color: var(--legal-muted); }
+@media (prefers-reduced-motion: reduce) { .portfolio-storage-notice:not([hidden]) { animation: none; } }
+
+@media (max-width: 600px) {
+  .portfolio-storage-notice { left: max(16px, env(safe-area-inset-left)); width: auto; }
+}
+
+/* Consent controls: color-only feedback keeps both targets stationary. */
+.portfolio-storage-notice button {
+  transition: background-color 140ms ease-out, border-color 140ms ease-out, color 140ms ease-out;
+}
+@media (hover: hover) {
+  .portfolio-storage-notice [data-storage-accept]:hover { background: color-mix(in srgb, var(--legal-fg) 82%, var(--legal-bg)); }
+  .portfolio-storage-notice [data-storage-reject]:hover { background: color-mix(in srgb, var(--legal-fg) 12%, var(--legal-bg)); border-color: var(--legal-fg); }
+  .portfolio-storage-notice a:hover, .portfolio-legal-foot [data-storage-settings]:hover { text-decoration-thickness: 2px; }
+}
+.portfolio-storage-notice [data-storage-accept]:active { background: color-mix(in srgb, var(--legal-fg) 68%, var(--legal-bg)); }
+.portfolio-storage-notice [data-storage-reject]:active { background: color-mix(in srgb, var(--legal-fg) 24%, var(--legal-bg)); border-color: var(--legal-fg); }
+.portfolio-storage-notice button:focus-visible { outline: 2px solid var(--legal-fg); outline-offset: 4px; }
+@media (prefers-reduced-motion: reduce) { .portfolio-storage-notice button { transition: none; } }

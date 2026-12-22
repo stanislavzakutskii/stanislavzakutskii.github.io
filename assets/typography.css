@@ -254,10 +254,107 @@ html[data-portfolio-skip-intro] .framer-YyL8G :is(
 }
 
 /* Tighter crop for the loading portrait, without resizing its square frame. */
-[data-framer-background-image-wrapper]:has(> img[src$="/stanislav-loading.jpg"]) {
+[data-framer-background-image-wrapper]:has(> img[src$="/stanislav-loading.png"]) {
   overflow: hidden;
 }
-img[src$="/stanislav-loading.jpg"] {
+img[src$="/stanislav-loading.png"] {
   scale: 1.16;
   transform-origin: 50% 32%;
 }
+
+/* The expanded hamburger uses the Work list's numbered rows. Keep the
+   original links and Contact trigger so navigation and drawer behavior remain. */
+@media (max-width: 1199.98px) {
+  #main .framer-uRMgW.framer-v-14ediep {
+    --menu-gutter: 16px;
+    --menu-paper: var(--token-03bc2562-6b3a-4822-979b-860c21625501, white);
+    --menu-ink: var(--token-d08703ba-5d97-498c-a8f2-a5c4fb9284ad, black);
+    --menu-line: var(--site-line, #ddd);
+    box-sizing: border-box;
+    height: auto !important;
+    min-height: 100vh;
+    min-height: 100svh;
+    background: var(--menu-paper);
+    /* Fill the gutter outside the exported header without moving the logo. */
+    box-shadow: calc(-1 * var(--menu-gutter)) 0 var(--menu-paper), var(--menu-gutter) 0 var(--menu-paper);
+  }
+  #main .framer-uRMgW.framer-v-14ediep .framer-1udyqgw {
+    height: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    gap: 48px;
+  }
+  #main .framer-uRMgW.framer-v-14ediep .framer-18rz7d5 {
+    flex: none;
+    width: 100%;
+  }
+  #main .framer-uRMgW.framer-v-14ediep .framer-174zl7 {
+    position: relative;
+    inset: auto;
+    width: calc(100% + 2 * var(--menu-gutter));
+    margin-inline: calc(-1 * var(--menu-gutter));
+    align-items: stretch;
+    gap: 0;
+    overflow: visible;
+  }
+  #main .framer-uRMgW.framer-v-14ediep :is(
+    .framer-1preocg, .framer-1ws0lvi, .framer-7q052c-container,
+    .framer-1oj6qh7-container, .framer-1as57bl-container
+  ) {
+    width: 100%;
+    align-items: stretch;
+    gap: 0;
+    overflow: visible;
+  }
+  #main .framer-uRMgW.framer-v-14ediep .framer-174zl7 .framer-seDxt {
+    box-sizing: border-box;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    justify-content: stretch;
+    align-items: center;
+    width: 100%;
+    min-height: 64px;
+    gap: 8px;
+    column-gap: max(0px, calc(round(nearest, clamp(24px, 8vw, 140px), 4px) - var(--menu-gutter)));
+    padding: 20px var(--menu-gutter);
+    padding-block: round(nearest, clamp(20px, 3vw, 48px), 4px);
+    border-bottom: 1px solid var(--menu-line);
+    color: var(--menu-ink);
+    text-decoration: none;
+  }
+  #main .framer-uRMgW.framer-v-14ediep .framer-seDxt::before {
+    content: var(--menu-number);
+    font-size: 14px;
+    letter-spacing: 0;
+    color: var(--site-secondary, #666);
+  }
+  #main .framer-uRMgW.framer-v-14ediep .framer-7q052c-container { --menu-number: "01"; }
+  #main .framer-uRMgW.framer-v-14ediep .framer-1oj6qh7-container { --menu-number: "02"; }
+  #main .framer-uRMgW.framer-v-14ediep .framer-1as57bl-container { --menu-number: "03"; }
+  #main .framer-uRMgW.framer-v-14ediep .framer-174zl7 .framer-text {
+    font-size: clamp(27px, 5vw, 84px);
+    letter-spacing: -.05em;
+    line-height: 1.1;
+    color: var(--menu-ink);
+  }
+  #main .framer-uRMgW.framer-v-14ediep .framer-seDxt :is(.framer-1a1g75a, .framer-1mkanfi) {
+    display: none;
+  }
+  #main .framer-uRMgW.framer-v-14ediep .framer-seDxt:is(:active, :focus-visible) {
+    background-color: var(--site-hover, #f1f1f1);
+    outline-offset: -4px;
+  }
+  @media (min-width: 810px) {
+    #main .framer-uRMgW.framer-v-14ediep { --menu-gutter: 40px; }
+  }
+  @media (hover: hover) {
+    #main .framer-uRMgW.framer-v-14ediep .framer-seDxt:hover {
+      background-color: var(--site-hover, #f1f1f1);
+    }
+  }
+}
+
+/* Keep the existing wordmark typography when it is the home page heading. */
+.framer-l7dkms h1.framer-text { margin: 0; font-size: 24px; font-weight: 400; line-height: .9; }

@@ -1,0 +1,28 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><title>Portfolio measurement</title></head><body><script>
+'use strict';
+(() => {
+  // Never run as a top-level page or as a same-origin frame.
+  if(self===parent || self.origin!=='null')return;
+  const origins=new Set(['https://stanislavzakutskii.com','https://www.stanislavzakutskii.com']);
+  const paths=new Set(['/','/about','/work','/privacy','/cookies','/work/tagnifi','/work/tagmarkets','/404']);
+  let started=false,id='',last='';
+  function tag(){self.dataLayer.push(arguments);}
+  addEventListener('message',e=>{
+    if(e.source!==parent || !origins.has(e.origin))return;
+    const m=e.data;if(!m || typeof m!=='object' || !paths.has(m.path))return;
+    const locationSafe=e.origin+m.path;
+    if(m.type==='init' && !started && m.id==='G-S9Y87SPZJV'){
+      started=true;id=m.id;self.dataLayer=[];
+      tag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+      tag('set',{ads_data_redaction:true,url_passthrough:false,allow_google_signals:false,allow_ad_personalization_signals:false,page_location:locationSafe,page_referrer:'',page_title:'Portfolio'});
+      tag('js',new Date());tag('config',id,{send_page_view:false,allow_google_signals:false,allow_ad_personalization_signals:false});
+      const script=document.createElement('script');script.async=true;script.crossOrigin='anonymous';script.referrerPolicy='no-referrer';script.src='https://www.googletagmanager.com/gtag/js?id='+id;document.head.append(script);
+      return;
+    }
+    if(started && m.type==='page' && last!==m.path){
+      last=m.path;tag('event','page_view',{send_to:id,page_location:locationSafe,page_referrer:'',page_title:'Portfolio'});
+    }
+  });
+  for(const origin of origins)parent.postMessage({type:'portfolio-denied-ready'},origin);
+})();
+</script></body></html>
