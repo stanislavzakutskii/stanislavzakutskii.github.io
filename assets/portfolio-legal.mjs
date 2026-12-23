@@ -1,3 +1,4 @@
+import {syncRum, publicRumTag} from './portfolio-rum.mjs';
 import {measurementId, consentKey, originAllowed, idValid, readChoice, clearAnalyticsCookies} from './portfolio-analytics-config.mjs';
 const notice=document.querySelector('[data-storage-notice]');
 const accept=document.querySelector('[data-storage-accept]');
@@ -28,10 +29,11 @@ function updateNotice(){
   const home=['/','/index.html'].includes(location.pathname);
   const loaded=!home || document.documentElement.hasAttribute('data-portfolio-skip-intro') ||
     !!document.querySelector('.framer-hosmox-container [data-framer-name="Appeared"]');
-  notice.hidden=!openedFromSettings && (!!choice() || !loaded);
+  notice.hidden=!openedFromSettings && ((!!choice() && (!publicRumTag || choice().choice!=='accept' || choice().rumNotice===1)) || !loaded);
 }
 function sync() {
   const saved=choice();
+  syncRum(readChoice());
   clearTimeout(timer);
   const target=!enabled || saved?.choice==='off'?null:readChoice()?.choice==='accept'?'granted':'denied';
   if(mode!==target)stop();
@@ -50,7 +52,7 @@ function sync() {
 }
 let openedFromSettings=false;
 function choose(next){
-  const nextChoice={choice:next,at:Date.now()};
+  const nextChoice={choice:next,at:Date.now(),rumNotice:notice?.dataset.rumNotice==='1'?1:0};
   try {localStorage.setItem(consentKey,JSON.stringify(nextChoice));transient=null;}catch{transient=nextChoice;}
   if(next==='off')lastPath=null;
   const returnFocus=openedFromSettings;openedFromSettings=false;sync();if(returnFocus)settings?.focus({preventScroll:true});

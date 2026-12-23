@@ -29,16 +29,25 @@
 }
 .portfolio-storage-notice {
   position: fixed; z-index: 10000;
-  right: max(16px, env(safe-area-inset-right)); bottom: max(16px, env(safe-area-inset-bottom));
-  width: min(384px, calc(100% - max(16px, env(safe-area-inset-left)) - max(16px, env(safe-area-inset-right))));
-  box-sizing: border-box; padding: 16px; margin: 0;
+  left: max(16px, env(safe-area-inset-left));
+  right: max(16px, env(safe-area-inset-right));
+  bottom: max(16px, env(safe-area-inset-bottom)); width: auto;
+  box-sizing: border-box; margin: 0; padding: 16px;
   max-height: 75dvh; overflow: auto; border: 1px solid var(--legal-line);
   background: var(--legal-bg); color: var(--legal-fg);
   font: 400 14px/1.5 "Portfolio Legal", Arial, sans-serif;
 }
 .portfolio-storage-notice:not([hidden]) { display: flex; flex-wrap: wrap; gap: 12px 8px; }
+@media (min-width: 810px) {
+  .portfolio-storage-notice:not([hidden]) {
+    display: grid; grid-template-columns: minmax(0, 1fr) repeat(2, max-content);
+    align-items: center; column-gap: 8px;
+  }
+  .portfolio-storage-notice p { min-width: 0; padding-right: 16px; box-sizing: border-box; }
+  .portfolio-storage-notice button { min-width: 128px; }
+}
 .portfolio-storage-notice[hidden] { display: none !important; }
-.portfolio-storage-notice p { margin: 0; width: 100%; }
+.portfolio-storage-notice p { margin: 0; width: 100%; max-width: 768px; }
 .portfolio-storage-notice a { color: inherit; text-decoration: underline; }
 .portfolio-storage-notice button { color: inherit; background: transparent; font: inherit; cursor: pointer; padding: 8px 12px; border: 1px solid currentColor; }
 .portfolio-storage-notice :focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
@@ -61,12 +70,25 @@ body.portfolio-legal-page { margin: 0; min-height: 100svh; display: flex; flex-d
 @keyframes portfolio-cookie-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 .portfolio-storage-notice button { flex: 1 1 112px; min-height: 44px; }
 .portfolio-storage-notice [data-storage-accept] { color: var(--legal-bg); background: var(--legal-fg); border-color: transparent; }
-.portfolio-storage-notice [data-storage-reject] { color: var(--legal-fg); background: transparent; border-color: var(--legal-muted); }
+.portfolio-storage-notice [data-storage-reject] {
+  position: relative; border-color: transparent; color: var(--legal-fg); background-color: transparent;
+}
+/* The 404 Back home control draws four individual 6px corner marks. */
+.portfolio-storage-notice [data-storage-reject]::before {
+  content: ""; pointer-events: none; position: absolute; inset: 0;
+  --corner: linear-gradient(currentColor, currentColor);
+  background: var(--corner) left top / 6px 1px, var(--corner) left top / 1px 6px,
+    var(--corner) right top / 6px 1px, var(--corner) right top / 1px 6px,
+    var(--corner) left bottom / 6px 1px, var(--corner) left bottom / 1px 6px,
+    var(--corner) right bottom / 6px 1px, var(--corner) right bottom / 1px 6px;
+  background-repeat: no-repeat; transition: inset 140ms ease-out;
+}
+@media (hover: hover) { .portfolio-storage-notice [data-storage-reject]:hover::before { inset: 4px; } }
+.portfolio-storage-notice [data-storage-reject]:active::before { inset: 4px; }
+@media (prefers-reduced-motion: reduce) { .portfolio-storage-notice [data-storage-reject]::before { transition: none; } }
+
 @media (prefers-reduced-motion: reduce) { .portfolio-storage-notice:not([hidden]) { animation: none; } }
 
-@media (max-width: 600px) {
-  .portfolio-storage-notice { left: max(16px, env(safe-area-inset-left)); width: auto; }
-}
 
 /* Consent controls: color-only feedback keeps both targets stationary. */
 .portfolio-storage-notice button {
@@ -74,10 +96,10 @@ body.portfolio-legal-page { margin: 0; min-height: 100svh; display: flex; flex-d
 }
 @media (hover: hover) {
   .portfolio-storage-notice [data-storage-accept]:hover { background: color-mix(in srgb, var(--legal-fg) 82%, var(--legal-bg)); }
-  .portfolio-storage-notice [data-storage-reject]:hover { background: color-mix(in srgb, var(--legal-fg) 12%, var(--legal-bg)); border-color: var(--legal-fg); }
+
   .portfolio-storage-notice a:hover, .portfolio-legal-foot [data-storage-settings]:hover { text-decoration-thickness: 2px; }
 }
 .portfolio-storage-notice [data-storage-accept]:active { background: color-mix(in srgb, var(--legal-fg) 68%, var(--legal-bg)); }
-.portfolio-storage-notice [data-storage-reject]:active { background: color-mix(in srgb, var(--legal-fg) 24%, var(--legal-bg)); border-color: var(--legal-fg); }
+.portfolio-storage-notice [data-storage-reject]:active { background-color: color-mix(in srgb, var(--legal-fg) 12%, var(--legal-bg)); }
 .portfolio-storage-notice button:focus-visible { outline: 2px solid var(--legal-fg); outline-offset: 4px; }
 @media (prefers-reduced-motion: reduce) { .portfolio-storage-notice button { transition: none; } }
