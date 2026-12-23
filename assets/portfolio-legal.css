@@ -47,7 +47,7 @@
   .portfolio-storage-notice button { min-width: 128px; }
 }
 .portfolio-storage-notice[hidden] { display: none !important; }
-.portfolio-storage-notice p { margin: 0; width: 100%; max-width: 768px; }
+.portfolio-storage-notice p { margin: 0; width: 100%; }
 .portfolio-storage-notice a { color: inherit; text-decoration: underline; }
 .portfolio-storage-notice button { color: inherit; background: transparent; font: inherit; cursor: pointer; padding: 8px 12px; border: 1px solid currentColor; }
 .portfolio-storage-notice :focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }

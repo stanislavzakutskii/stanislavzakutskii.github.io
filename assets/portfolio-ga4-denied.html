@@ -4,7 +4,7 @@
   // Never run as a top-level page or as a same-origin frame.
   if(self===parent || self.origin!=='null')return;
   const origins=new Set(['https://stanislavzakutskii.com','https://www.stanislavzakutskii.com']);
-  const paths=new Set(['/','/about','/work','/privacy','/cookies','/work/tagnifi','/work/tagmarkets','/404']);
+  const paths=new Set(['/','/about','/work','/privacy','/cookies','/work/tagnifi','/work/tagmarkets','/work/adify','/404']);
   let started=false,id='',last='';
   function tag(){self.dataLayer.push(arguments);}
   addEventListener('message',e=>{

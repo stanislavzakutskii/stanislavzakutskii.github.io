@@ -1,11 +1,11 @@
-import {syncRum, publicRumTag} from './portfolio-rum.mjs';
+import {syncRum, publicRumTag, trackRumPage} from './portfolio-rum.mjs';
 import {measurementId, consentKey, originAllowed, idValid, readChoice, clearAnalyticsCookies} from './portfolio-analytics-config.mjs';
 const notice=document.querySelector('[data-storage-notice]');
 const accept=document.querySelector('[data-storage-accept]');
 const reject=document.querySelector('[data-storage-reject]');
 const settings=document.querySelector('[data-storage-settings]');
 const enabled=originAllowed() && idValid();
-const paths=new Set(['/','/about','/work','/privacy','/cookies','/work/tagnifi','/work/tagmarkets']);
+const paths=new Set(['/','/about','/work','/privacy','/cookies','/work/tagnifi','/work/tagmarkets','/work/adify']);
 const currentPath=()=>{ const p=location.pathname.replace(/\/+$/,'') || '/'; return paths.has(p)?p:'/404'; };
 let frame=null, mode=null, ready=false, lastPath=null, timer=null, transient=null;
 const choice=()=>readChoice() ?? (transient && transient.at+180*86400000>Date.now()?transient:null);
@@ -29,7 +29,7 @@ function updateNotice(){
   const home=['/','/index.html'].includes(location.pathname);
   const loaded=!home || document.documentElement.hasAttribute('data-portfolio-skip-intro') ||
     !!document.querySelector('.framer-hosmox-container [data-framer-name="Appeared"]');
-  notice.hidden=!openedFromSettings && ((!!choice() && (!publicRumTag || choice().choice!=='accept' || choice().rumNotice===1)) || !loaded);
+  notice.hidden=!openedFromSettings && ((!!choice() && (!publicRumTag || choice().choice!=='accept' || choice().rumNotice===2)) || !loaded);
 }
 function sync() {
   const saved=choice();
@@ -52,7 +52,7 @@ function sync() {
 }
 let openedFromSettings=false;
 function choose(next){
-  const nextChoice={choice:next,at:Date.now(),rumNotice:notice?.dataset.rumNotice==='1'?1:0};
+  const nextChoice={choice:next,at:Date.now(),rumNotice:notice?.dataset.rumNotice==='2'?2:0};
   try {localStorage.setItem(consentKey,JSON.stringify(nextChoice));transient=null;}catch{transient=nextChoice;}
   if(next==='off')lastPath=null;
   const returnFocus=openedFromSettings;openedFromSettings=false;sync();if(returnFocus)settings?.focus({preventScroll:true});
@@ -76,9 +76,9 @@ if(notice && accept && reject){
   // Framer performs client-side navigation; do not transmit query, hash, page title, or referrer.
   for(const name of ['pushState','replaceState']){
     const orig=history[name];
-    history[name]=function(...args){const result=orig.apply(this,args);updateNotice();emit('page_view');return result;};
+    history[name]=function(...args){const result=orig.apply(this,args);updateNotice();trackRumPage(readChoice());emit('page_view');return result;};
   }
-  addEventListener('popstate',()=>{updateNotice();emit('page_view');});
+  addEventListener('popstate',()=>{updateNotice();trackRumPage(readChoice());emit('page_view');});
   let open=false;
   const drawer='.framer-jzqjoc,.framer-15l6yfy,.framer-1pxjsam,.framer-1kemtdb,.framer-qr0ekc';
   const observer=new MutationObserver(()=>{

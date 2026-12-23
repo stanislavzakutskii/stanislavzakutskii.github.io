@@ -3,7 +3,7 @@ export const pages = {
   "/": {
     "title": "Stanislav Zakutskii",
     "shareTitle": "Stanislav Zakutskii | Product Designer",
-    "description": "Explore product design projects by Stanislav Zakutskii, including the TagniFi financial analysis platform and the Tag Markets mobile trading app.",
+    "description": "Explore product design projects by Stanislav Zakutskii: TagniFi, Tag Markets and Adify.",
     "schema": {
       "@context": "https://schema.org",
       "@graph": [
@@ -64,7 +64,7 @@ export const pages = {
   "/work": {
     "title": "Product Design Case Studies | Stanislav Zakutskii",
     "shareTitle": "Product Design Case Studies | Stanislav Zakutskii",
-    "description": "Browse selected product design case studies: redesigning financial workflows for TagniFi and bringing the Tag Markets trading platform to mobile.",
+    "description": "Explore three product design case studies: TagniFi financial workflows, mobile trading for Tag Markets and AI-assisted content creation for Adify.",
     "schema": {
       "@context": "https://schema.org",
       "@graph": [
@@ -187,6 +187,52 @@ export const pages = {
         }
       ]
     }
+  },
+  "/work/adify": {
+    "title": "Adify: AI Content Design for E-commerce | Stanislav Zakutskii",
+    "shareTitle": "Adify | Stanislav Zakutskii",
+    "description": "How I designed Adify’s catalog imports, campaign projects and AI text editor for e-commerce marketing teams.",
+    "schema": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "CreativeWork",
+          "@id": "https://stanislavzakutskii.com/work/adify#case-study",
+          "name": "Adify",
+          "description": "How I designed Adify’s catalog imports, campaign projects and AI text editor for e-commerce marketing teams.",
+          "url": "https://stanislavzakutskii.com/work/adify/",
+          "author": {
+            "@id": "https://stanislavzakutskii.com/#person"
+          },
+          "inLanguage": "en",
+          "image": "https://stanislavzakutskii.com/assets/images/projects/adify.png"
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://stanislavzakutskii.com/work/adify#breadcrumbs",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://stanislavzakutskii.com/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Work",
+              "item": "https://stanislavzakutskii.com/work/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Adify",
+              "item": "https://stanislavzakutskii.com/work/adify/"
+            }
+          ]
+        }
+      ]
+    }
   }
 };
 const site = 'https://stanislavzakutskii.com';
@@ -210,7 +256,7 @@ export function updatePortfolioHead(path) {
   if(!canonical){canonical=document.createElement('link');canonical.rel='canonical';head.append(canonical);}
   canonical.href=url;
   meta('name','robots','max-image-preview:large');meta('name','description',page.description);
-  for(const [key,value] of Object.entries({title:page.shareTitle,description:page.description,url,image:socialImage,'image:alt':'Stanislav Zakutskii portfolio'})){
+  for(const [key,value] of Object.entries({title:page.shareTitle,description:page.description,url,image:path==="/work/adify"?site+"/assets/images/projects/adify.png":socialImage,'image:alt':'Stanislav Zakutskii portfolio'})){
     meta('property','og:'+key,value);meta('name','twitter:'+key,value);
   }
   meta('name','twitter:card','summary_large_image');

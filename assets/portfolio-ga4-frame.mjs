@@ -4,7 +4,7 @@ import {measurementId as id, originAllowed, idValid, readChoice, consentKey} fro
 if (parent !== window && originAllowed() && idValid() && readChoice()?.choice === 'accept') {
   const denied = {ad_storage:'denied', ad_user_data:'denied', ad_personalization:'denied', analytics_storage:'denied'};
   const ok = () => readChoice()?.choice === 'accept';
-  const eventPaths = new Set(['/','/about','/work','/privacy','/cookies','/work/tagnifi','/work/tagmarkets','/404']);
+  const eventPaths = new Set(['/','/about','/work','/privacy','/cookies','/work/tagnifi','/work/tagmarkets','/work/adify','/404']);
   const channels = new Set(['email','phone','whatsapp','telegram','linkedin','github']);
   window.dataLayer = [];
   function gtag(){ window.dataLayer.push(arguments); }
